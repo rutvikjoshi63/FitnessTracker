@@ -1,0 +1,43 @@
+{
+  "date": "2026-04-25",
+  "day_type": "weekend",
+  "target_protein": 190,
+  "target_calories": 2300,
+  "entries": [
+    {
+      "id": "d4e5f6a7-4444-4004-d004-000000000001",
+      "name": "Whey Protein (2 scoops)",
+      "protein": 48.0,
+      "calories": 240.0,
+      "time": "10:00"
+    },
+    {
+      "id": "d4e5f6a7-4444-4004-d004-000000000002",
+      "name": "3 Donuts",
+      "protein": 9.0,
+      "calories": 900.0,
+      "time": "11:00"
+    },
+    {
+      "id": "d4e5f6a7-4444-4004-d004-000000000003",
+      "name": "Ramen Noodles",
+      "protein": 20.0,
+      "calories": 600.0,
+      "time": "14:00"
+    },
+    {
+      "id": "d4e5f6a7-4444-4004-d004-000000000004",
+      "name": "Chicken Bits (half portion)",
+      "protein": 25.0,
+      "calories": 400.0,
+      "time": "16:00"
+    },
+    {
+      "id": "d4e5f6a7-4444-4004-d004-000000000005",
+      "name": "Pizza (1 whole)",
+      "protein": 40.0,
+      "calories": 1000.0,
+      "time": "19:00"
+    }
+  ]
+}

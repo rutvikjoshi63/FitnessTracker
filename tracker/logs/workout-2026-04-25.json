@@ -1,0 +1,64 @@
+{
+  "date": "2026-04-25",
+  "workout_type": "push",
+  "steps": 0,
+  "exercises": [
+    {
+      "name": "Incline Bench Press",
+      "sets": [
+        {"weight": 50.0, "reps": 6},
+        {"weight": 50.0, "reps": 6},
+        {"weight": 50.0, "reps": 6},
+        {"weight": 50.0, "reps": 6}
+      ]
+    },
+    {
+      "name": "Tricep Pressdown",
+      "sets": [
+        {"weight": 35.0, "reps": 15},
+        {"weight": 45.0, "reps": 15},
+        {"weight": 50.0, "reps": 15},
+        {"weight": 55.0, "reps": 15}
+      ]
+    },
+    {
+      "name": "Tricep Overhead",
+      "sets": [
+        {"weight": 15.0, "reps": 10},
+        {"weight": 20.0, "reps": 8}
+      ]
+    },
+    {
+      "name": "Seated DB Press",
+      "sets": [
+        {"weight": 10.0, "reps": 15},
+        {"weight": 15.0, "reps": 12},
+        {"weight": 20.0, "reps": 12},
+        {"weight": 25.0, "reps": 12}
+      ]
+    },
+    {
+      "name": "Incline DB Fly",
+      "sets": [
+        {"weight": 15.0, "reps": 12},
+        {"weight": 15.0, "reps": 10}
+      ]
+    },
+    {
+      "name": "Roman Chair",
+      "sets": [
+        {"weight": 0.0, "reps": 10},
+        {"weight": 0.0, "reps": 10},
+        {"weight": 0.0, "reps": 10}
+      ]
+    },
+    {
+      "name": "Cable Crunch",
+      "sets": [
+        {"weight": 110.0, "reps": 12},
+        {"weight": 130.0, "reps": 12},
+        {"weight": 150.0, "reps": 12}
+      ]
+    }
+  ]
+}

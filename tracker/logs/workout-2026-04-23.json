@@ -1,6 +1,58 @@
 {
   "date": "2026-04-23",
-  "workout_type": null,
+  "workout_type": "upper",
   "steps": 0,
-  "exercises": []
+  "exercises": [
+    {
+      "name": "Bicep Curls",
+      "sets": [
+        {"weight": 35.0, "reps": 10},
+        {"weight": 45.0, "reps": 10},
+        {"weight": 50.0, "reps": 8},
+        {"weight": 45.0, "reps": 8}
+      ]
+    },
+    {
+      "name": "Pec Fly Machine",
+      "sets": [
+        {"weight": 50.0, "reps": 10},
+        {"weight": 60.0, "reps": 10},
+        {"weight": 70.0, "reps": 7},
+        {"weight": 80.0, "reps": 4}
+      ]
+    },
+    {
+      "name": "Seated Chest Press",
+      "sets": [
+        {"weight": 70.0, "reps": 10},
+        {"weight": 80.0, "reps": 10},
+        {"weight": 100.0, "reps": 10},
+        {"weight": 110.0, "reps": 10}
+      ]
+    },
+    {
+      "name": "Back Fly Machine",
+      "sets": [
+        {"weight": 55.0, "reps": 10},
+        {"weight": 70.0, "reps": 10},
+        {"weight": 85.0, "reps": 10}
+      ]
+    },
+    {
+      "name": "Back Pull",
+      "sets": [
+        {"weight": 90.0, "reps": 10},
+        {"weight": 80.0, "reps": 9},
+        {"weight": 80.0, "reps": 8}
+      ]
+    },
+    {
+      "name": "Cable Crunch",
+      "sets": [
+        {"weight": 90.0, "reps": 15},
+        {"weight": 90.0, "reps": 15},
+        {"weight": 100.0, "reps": 15}
+      ]
+    }
+  ]
 }

@@ -1,0 +1,23 @@
+{
+  "date": "2026-04-22",
+  "workout_type": "legs",
+  "steps": 10000,
+  "exercises": [
+    {
+      "name": "Seated Calves",
+      "sets": [
+        {"weight": 50.0, "reps": 20},
+        {"weight": 70.0, "reps": 18},
+        {"weight": 80.0, "reps": 15}
+      ]
+    },
+    {
+      "name": "Abs Machine",
+      "sets": [
+        {"weight": 130.0, "reps": 10},
+        {"weight": 140.0, "reps": 10},
+        {"weight": 150.0, "reps": 10}
+      ]
+    }
+  ]
+}
