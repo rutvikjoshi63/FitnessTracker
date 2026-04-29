@@ -1,0 +1,71 @@
+{
+  "date": "2026-04-27",
+  "workout_type": null,
+  "steps": 14563,
+  "exercises": [
+    {
+      "name": "Seated calves",
+      "sets": [
+        {
+          "weight": 50.0,
+          "reps": 18
+        },
+        {
+          "weight": 50.0,
+          "reps": 18
+        },
+        {
+          "weight": 50.0,
+          "reps": 15
+        }
+      ]
+    },
+    {
+      "name": "Seated leg curl",
+      "sets": [
+        {
+          "weight": 100.0,
+          "reps": 12
+        },
+        {
+          "weight": 115.0,
+          "reps": 12
+        },
+        {
+          "weight": 115.0,
+          "reps": 8
+        }
+      ]
+    },
+    {
+      "name": "Lying leg curl",
+      "sets": [
+        {
+          "weight": 80.0,
+          "reps": 8
+        },
+        {
+          "weight": 90.0,
+          "reps": 8
+        }
+      ]
+    },
+    {
+      "name": "Abs",
+      "sets": [
+        {
+          "weight": 130.0,
+          "reps": 12
+        },
+        {
+          "weight": 150.0,
+          "reps": 12
+        },
+        {
+          "weight": 170.0,
+          "reps": 12
+        }
+      ]
+    }
+  ]
+}

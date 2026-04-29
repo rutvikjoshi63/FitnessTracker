@@ -1,0 +1,36 @@
+{
+  "date": "2026-04-29",
+  "day_type": "training",
+  "target_protein": 190,
+  "target_calories": 2300,
+  "entries": [
+    {
+      "id": "3a1038b0-2b26-48fe-8509-797ccfdf6845",
+      "name": "Whey Protein",
+      "protein": 48.0,
+      "calories": 100.0,
+      "time": "10:03"
+    },
+    {
+      "id": "b1f592f6-8539-47cd-99dc-eef05f2866a0",
+      "name": "2 Egg",
+      "protein": 12.0,
+      "calories": 120.0,
+      "time": "10:04"
+    },
+    {
+      "id": "575e929f-088d-4731-bf32-f32b95dbc5e3",
+      "name": "Face yogurt",
+      "protein": 16.0,
+      "calories": 80.0,
+      "time": "10:04"
+    },
+    {
+      "id": "b0f0c5e6-f854-404e-802e-e79ea7d10255",
+      "name": "Chipotle",
+      "protein": 80.0,
+      "calories": 750.0,
+      "time": "14:40"
+    }
+  ]
+}

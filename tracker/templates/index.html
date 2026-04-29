@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitness Tracker</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <h1>Fitness Tracker</h1>
+      <div class="header-row">
+        <div class="date-nav">
+          <button class="date-nav-btn" id="prevDayBtn" title="Previous day">&larr;</button>
+          <div class="date-display" id="dateDisplay"></div>
+          <button class="date-nav-btn" id="nextDayBtn" title="Next day">&rarr;</button>
+          <input type="date" id="datePicker" class="date-picker">
+          <button class="date-nav-btn today-btn" id="todayBtn" title="Go to today">Today</button>
+        </div>
+        <div class="day-type-selector">
+          <button class="day-btn" data-type="training">Training</button>
+          <button class="day-btn" data-type="rest">Rest</button>
+          <button class="day-btn" data-type="weekend">Weekend</button>
+        </div>
+      </div>
+      <div class="targets" id="targets"></div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="food">Food</button>
+      <button class="tab-btn" data-tab="workout">Workout</button>
+      <button class="tab-btn" data-tab="trends">Trends</button>
+    </nav>
+
+    <!-- ═══════════════════ FOOD TAB ═══════════════════ -->
+    <div class="tab-content active" id="tab-food">
+
+      <!-- Progress Bars -->
+      <section class="progress-section">
+        <div class="progress-group">
+          <div class="progress-label">
+            <span>Protein</span>
+            <span id="proteinText">0 / 190g</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill protein-fill" id="proteinBar" style="width:0%"></div>
+          </div>
+          <div class="remaining" id="proteinRemaining">190g remaining</div>
+        </div>
+        <div class="progress-group">
+          <div class="progress-label">
+            <span>Calories</span>
+            <span id="caloriesText">0 / 2300 cal</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill calories-fill" id="caloriesBar" style="width:0%"></div>
+          </div>
+          <div class="remaining" id="caloriesRemaining">2300 cal remaining</div>
+        </div>
+      </section>
+
+      <!-- Quick Add -->
+      <section class="add-section">
+        <h2>Quick Add</h2>
+        <div class="search-row">
+          <input type="text" id="searchInput" placeholder="Search foods..." autocomplete="off">
+          <input type="number" id="quantityInput" value="1" min="1" max="20" title="Quantity">
+          <button id="addBtn" disabled>Add</button>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </section>
+
+      <!-- Custom Add -->
+      <section class="add-section">
+        <h2>Custom Add</h2>
+        <div class="custom-row">
+          <input type="text" id="customName" placeholder="Name (e.g. pizza, burger, latte...)">
+          <input type="number" id="customProtein" placeholder="Protein (g)" step="0.1">
+          <input type="number" id="customCalories" placeholder="Calories" step="0.1">
+          <button id="customAddBtn">Add</button>
+        </div>
+        <div class="suggestion-banner" id="suggestionBanner" style="display:none">
+          <span class="suggestion-text" id="suggestionText"></span>
+          <button class="suggestion-accept" id="suggestionAccept">Use</button>
+          <button class="suggestion-dismiss" id="suggestionDismiss">x</button>
+        </div>
+      </section>
+
+      <!-- Today's Log -->
+      <section class="log-section">
+        <h2>Today's Log</h2>
+        <table id="logTable">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Item</th>
+              <th>Protein</th>
+              <th>Calories</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="logBody"></tbody>
+          <tfoot>
+            <tr class="totals-row">
+              <td colspan="2"><strong>Total</strong></td>
+              <td id="totalProtein"><strong>0g</strong></td>
+              <td id="totalCalories"><strong>0 cal</strong></td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+        <div class="empty-state" id="emptyState">No entries yet. Start adding food above.</div>
+      </section>
+
+    </div>
+
+    <!-- ═══════════════════ WORKOUT TAB ═══════════════════ -->
+    <div class="tab-content" id="tab-workout">
+
+      <!-- Steps Tracker -->
+      <section class="add-section">
+        <h2>Steps</h2>
+        <div class="steps-row">
+          <input type="number" id="stepsInput" placeholder="Steps today" min="0" step="100">
+          <button id="saveStepsBtn">Save</button>
+        </div>
+        <div class="progress-group" style="margin-top:10px">
+          <div class="progress-label">
+            <span>Daily Steps</span>
+            <span id="stepsText">0 / 10,000</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill steps-fill" id="stepsBar" style="width:0%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Template Buttons -->
+      <section class="add-section">
+        <h2>Workout Templates</h2>
+        <div class="template-buttons">
+          <button class="template-btn" data-template="push">Push</button>
+          <button class="template-btn" data-template="pull">Pull</button>
+          <button class="template-btn" data-template="legs">Legs</button>
+        </div>
+        <div class="template-preview" id="templatePreview" style="display:none">
+          <h3 id="templatePreviewTitle"></h3>
+          <ul id="templatePreviewList"></ul>
+        </div>
+      </section>
+
+      <!-- Workout Input -->
+      <section class="add-section">
+        <h2>Log Workout</h2>
+        <textarea id="workoutInput" rows="6" placeholder="Paste your workout notes, e.g.:
+Squat: 135x6, 155x6, 175x4
+Seated calves: 50x18, 50x18, 50x15
+Bench press: 185x5, 185x5, 185x4"></textarea>
+        <button id="parseWorkoutBtn" class="parse-btn">Parse & Save</button>
+      </section>
+
+      <!-- Workout Log Display -->
+      <section class="log-section">
+        <h2>Today's Workout</h2>
+        <div id="workoutLogDisplay"></div>
+        <div class="empty-state" id="workoutEmptyState">No exercises logged yet.</div>
+      </section>
+
+    </div>
+
+    <!-- ═══════════════════ TRENDS TAB ═══════════════════ -->
+    <div class="tab-content" id="tab-trends">
+
+      <section class="add-section">
+        <h2>Exercise Trends</h2>
+        <div class="trends-controls">
+          <select id="trendExerciseSelect">
+            <option value="">Select an exercise...</option>
+          </select>
+          <button id="loadTrendBtn">Load</button>
+        </div>
+      </section>
+
+      <section class="log-section" id="trendChartSection" style="display:none">
+        <h2 id="trendChartTitle">Trend</h2>
+        <div class="chart-container">
+          <canvas id="trendCanvas" width="600" height="280"></canvas>
+        </div>
+        <div class="trend-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:#58a6ff"></span> Max Weight (lbs)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#3fb950"></span> Volume (weight x reps)</span>
+        </div>
+        <div id="trendDataTable"></div>
+      </section>
+
+    </div>
+
+  </div>
+
+  <script>
+    const today = new Date().toISOString().slice(0, 10);
+    let currentDate = today;
+    let currentLog = null;
+    let currentWorkoutLog = null;
+    let selectedFood = null;
+
+    // ── Date Navigation ──────────────────────────────────────────
+
+    function changeDate(newDate) {
+      currentDate = newDate;
+      document.getElementById("datePicker").value = newDate;
+      document.getElementById("todayBtn").style.display =
+        newDate === today ? "none" : "inline-block";
+      loadLog();
+      if (document.querySelector('.tab-btn[data-tab="workout"]').classList.contains("active")) {
+        loadWorkoutLog();
+      }
+    }
+
+    document.getElementById("prevDayBtn").addEventListener("click", () => {
+      const d = new Date(currentDate + "T12:00:00");
+      d.setDate(d.getDate() - 1);
+      changeDate(d.toISOString().slice(0, 10));
+    });
+
+    document.getElementById("nextDayBtn").addEventListener("click", () => {
+      const d = new Date(currentDate + "T12:00:00");
+      d.setDate(d.getDate() + 1);
+      changeDate(d.toISOString().slice(0, 10));
+    });
+
+    document.getElementById("datePicker").addEventListener("change", (e) => {
+      if (e.target.value) changeDate(e.target.value);
+    });
+
+    document.getElementById("todayBtn").addEventListener("click", () => {
+      changeDate(today);
+    });
+
+    // Initialize date picker
+    document.getElementById("datePicker").value = currentDate;
+    document.getElementById("todayBtn").style.display = "none";
+
+    // ── API helpers ──────────────────────────────────────────────
+
+    async function api(path, opts = {}) {
+      const res = await fetch(path, {
+        headers: { "Content-Type": "application/json" },
+        ...opts,
+      });
+      return res.json();
+    }
+
+    // ── Tab Navigation ──────────────────────────────────────────
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+
+        if (btn.dataset.tab === "workout") loadWorkoutLog();
+        if (btn.dataset.tab === "trends") loadExerciseList();
+      });
+    });
+
+    // ── Load & Render Food ────────────────────────────────────────
+
+    async function loadLog() {
+      currentLog = await api(`/api/log?date=${currentDate}`);
+      renderFood();
+    }
+
+    function renderFood() {
+      const log = currentLog;
+      const totalP = log.entries.reduce((s, e) => s + e.protein, 0);
+      const totalC = log.entries.reduce((s, e) => s + e.calories, 0);
+      const remP = Math.max(0, log.target_protein - totalP);
+      const remC = Math.max(0, log.target_calories - totalC);
+      const pctP = Math.min(100, (totalP / log.target_protein) * 100);
+      const pctC = Math.min(100, (totalC / log.target_calories) * 100);
+
+      // Date
+      document.getElementById("dateDisplay").textContent =
+        new Date(log.date + "T12:00:00").toLocaleDateString("en-US", {
+          weekday: "long", month: "long", day: "numeric",
+        });
+
+      // Day type buttons
+      document.querySelectorAll(".day-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.type === log.day_type);
+      });
+
+      // Targets
+      document.getElementById("targets").textContent =
+        `Target: ${log.target_protein}g protein | ${log.target_calories} cal`;
+
+      // Protein bar
+      document.getElementById("proteinText").textContent =
+        `${Math.round(totalP)} / ${log.target_protein}g`;
+      const proteinBar = document.getElementById("proteinBar");
+      proteinBar.style.width = pctP + "%";
+      proteinBar.className = "progress-fill protein-fill";
+      if (remP > 50) proteinBar.classList.add("danger");
+      else if (remP > 20) proteinBar.classList.add("warning");
+      else proteinBar.classList.add("good");
+
+      const proteinRem = document.getElementById("proteinRemaining");
+      proteinRem.textContent = `${Math.round(remP)}g remaining`;
+      proteinRem.className = "remaining";
+      if (remP > 50) proteinRem.classList.add("text-danger");
+      else if (remP > 20) proteinRem.classList.add("text-warning");
+      else proteinRem.classList.add("text-good");
+
+      // Calories bar
+      document.getElementById("caloriesText").textContent =
+        `${Math.round(totalC)} / ${log.target_calories} cal`;
+      const caloriesBar = document.getElementById("caloriesBar");
+      caloriesBar.style.width = pctC + "%";
+      caloriesBar.className = "progress-fill calories-fill";
+      if (totalC > log.target_calories) caloriesBar.classList.add("over");
+
+      const caloriesRem = document.getElementById("caloriesRemaining");
+      if (totalC > log.target_calories) {
+        caloriesRem.textContent = `${Math.round(totalC - log.target_calories)} cal OVER`;
+        caloriesRem.className = "remaining text-danger";
+      } else {
+        caloriesRem.textContent = `${Math.round(remC)} cal remaining`;
+        caloriesRem.className = "remaining";
+      }
+
+      // Log table
+      const tbody = document.getElementById("logBody");
+      tbody.innerHTML = "";
+      log.entries.forEach(entry => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${entry.time}</td>
+          <td>${entry.name}</td>
+          <td>${entry.protein}g</td>
+          <td>${Math.round(entry.calories)} cal</td>
+          <td><button class="delete-btn" onclick="deleteEntry('${entry.id}')">x</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("totalProtein").innerHTML =
+        `<strong>${Math.round(totalP)}g</strong>`;
+      document.getElementById("totalCalories").innerHTML =
+        `<strong>${Math.round(totalC)} cal</strong>`;
+
+      const emptyState = document.getElementById("emptyState");
+      const logTable = document.getElementById("logTable");
+      if (log.entries.length === 0) {
+        emptyState.style.display = "block";
+        logTable.style.display = "none";
+      } else {
+        emptyState.style.display = "none";
+        logTable.style.display = "table";
+      }
+    }
+
+    // ── Search ───────────────────────────────────────────────────
+
+    let searchTimeout = null;
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      clearTimeout(searchTimeout);
+      selectedFood = null;
+      document.getElementById("addBtn").disabled = true;
+      const q = e.target.value.trim();
+      if (q.length < 2) {
+        document.getElementById("searchResults").innerHTML = "";
+        return;
+      }
+      searchTimeout = setTimeout(() => searchFoods(q), 200);
+    });
+
+    async function searchFoods(q) {
+      const foods = await api(`/api/foods?q=${encodeURIComponent(q)}`);
+      const container = document.getElementById("searchResults");
+      if (foods.length === 0) {
+        container.innerHTML = '<div class="no-results">No matches found</div>';
+        return;
+      }
+      container.innerHTML = foods.slice(0, 15).map(f => `
+        <div class="search-item" data-id="${f.id}" onclick="selectFood('${f.id}')">
+          <span class="food-name">${f.name}</span>
+          <span class="food-macros">${f.protein}g P | ${f.calories} cal</span>
+          <span class="food-category">${f.category}</span>
+        </div>
+      `).join("");
+    }
+
+    function selectFood(id) {
+      selectedFood = id;
+      document.querySelectorAll(".search-item").forEach(el => {
+        el.classList.toggle("selected", el.dataset.id === id);
+      });
+      document.getElementById("addBtn").disabled = false;
+    }
+
+    // ── Add Entry ────────────────────────────────────────────────
+
+    document.getElementById("addBtn").addEventListener("click", async () => {
+      if (!selectedFood) return;
+      const quantity = parseInt(document.getElementById("quantityInput").value) || 1;
+      currentLog = await api("/api/log", {
+        method: "POST",
+        body: JSON.stringify({
+          date: currentDate,
+          food_id: selectedFood,
+          quantity: quantity,
+        }),
+      });
+      renderFood();
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchResults").innerHTML = "";
+      document.getElementById("quantityInput").value = "1";
+      selectedFood = null;
+      document.getElementById("addBtn").disabled = true;
+    });
+
+    // ── Custom Add: popular food lookup ─────────────────────────
+
+    let lookupTimeout = null;
+    let pendingSuggestion = null;
+
+    document.getElementById("customName").addEventListener("input", (e) => {
+      clearTimeout(lookupTimeout);
+      const q = e.target.value.trim();
+      if (q.length < 2) {
+        hideSuggestion();
+        return;
+      }
+      lookupTimeout = setTimeout(() => lookupPopularFood(q), 300);
+    });
+
+    async function lookupPopularFood(q) {
+      const result = await api(`/api/lookup?q=${encodeURIComponent(q)}`);
+      if (result && (result.protein || result.calories)) {
+        pendingSuggestion = result;
+        const banner = document.getElementById("suggestionBanner");
+        const text = document.getElementById("suggestionText");
+        text.textContent = `Suggested: ${result.protein}g protein, ${result.calories} cal`;
+        banner.style.display = "flex";
+      } else {
+        hideSuggestion();
+      }
+    }
+
+    function hideSuggestion() {
+      pendingSuggestion = null;
+      document.getElementById("suggestionBanner").style.display = "none";
+    }
+
+    document.getElementById("suggestionAccept").addEventListener("click", () => {
+      if (pendingSuggestion) {
+        document.getElementById("customProtein").value = pendingSuggestion.protein;
+        document.getElementById("customCalories").value = pendingSuggestion.calories;
+      }
+      hideSuggestion();
+    });
+
+    document.getElementById("suggestionDismiss").addEventListener("click", hideSuggestion);
+
+    document.getElementById("customAddBtn").addEventListener("click", async () => {
+      const name = document.getElementById("customName").value.trim();
+      let protein = parseFloat(document.getElementById("customProtein").value);
+      let calories = parseFloat(document.getElementById("customCalories").value);
+
+      if (!name) {
+        alert("Name is required.");
+        return;
+      }
+
+      // If both are empty/zero, try auto-lookup before adding
+      if ((isNaN(protein) || protein === 0) && (isNaN(calories) || calories === 0)) {
+        const result = await api(`/api/lookup?q=${encodeURIComponent(name)}`);
+        if (result && (result.protein || result.calories)) {
+          document.getElementById("customProtein").value = result.protein;
+          document.getElementById("customCalories").value = result.calories;
+          pendingSuggestion = result;
+          const banner = document.getElementById("suggestionBanner");
+          const text = document.getElementById("suggestionText");
+          text.textContent = `Auto-filled: ${result.protein}g protein, ${result.calories} cal — edit or click Add again`;
+          banner.style.display = "flex";
+          return;
+        }
+      }
+
+      protein = isNaN(protein) ? 0 : protein;
+      calories = isNaN(calories) ? 0 : calories;
+
+      currentLog = await api("/api/log", {
+        method: "POST",
+        body: JSON.stringify({
+          date: currentDate,
+          custom_name: name,
+          protein: protein,
+          calories: calories,
+        }),
+      });
+      renderFood();
+      document.getElementById("customName").value = "";
+      document.getElementById("customProtein").value = "";
+      document.getElementById("customCalories").value = "";
+      hideSuggestion();
+    });
+
+    // ── Delete Entry ─────────────────────────────────────────────
+
+    async function deleteEntry(id) {
+      currentLog = await api(`/api/log/${id}?date=${currentDate}`, {
+        method: "DELETE",
+      });
+      renderFood();
+    }
+
+    // ── Day Type ─────────────────────────────────────────────────
+
+    document.querySelectorAll(".day-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        currentLog = await api("/api/day-type", {
+          method: "POST",
+          body: JSON.stringify({
+            date: currentDate,
+            day_type: btn.dataset.type,
+          }),
+        });
+        renderFood();
+      });
+    });
+
+    // ── Keyboard shortcuts ───────────────────────────────────────
+
+    document.getElementById("searchInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && selectedFood) {
+        document.getElementById("addBtn").click();
+      }
+    });
+
+    document.getElementById("customProtein").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("customAddBtn").click();
+    });
+    document.getElementById("customCalories").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("customAddBtn").click();
+    });
+
+    // ═══════════════════ WORKOUT TAB ═══════════════════
+
+    async function loadWorkoutLog() {
+      currentWorkoutLog = await api(`/api/workout?date=${currentDate}`);
+      renderWorkout();
+    }
+
+    function renderWorkout() {
+      const log = currentWorkoutLog;
+
+      // Steps
+      const steps = log.steps || 0;
+      const stepsTarget = 10000;
+      const pctSteps = Math.min(100, (steps / stepsTarget) * 100);
+      document.getElementById("stepsInput").value = steps || "";
+      document.getElementById("stepsText").textContent =
+        `${steps.toLocaleString()} / ${stepsTarget.toLocaleString()}`;
+      const stepsBar = document.getElementById("stepsBar");
+      stepsBar.style.width = pctSteps + "%";
+      stepsBar.className = "progress-fill steps-fill";
+      if (pctSteps >= 100) stepsBar.classList.add("good");
+      else if (pctSteps >= 60) stepsBar.classList.add("warning");
+      else stepsBar.classList.add("danger");
+
+      // Highlight active template
+      document.querySelectorAll(".template-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.template === log.workout_type);
+      });
+
+      // Exercises display
+      const display = document.getElementById("workoutLogDisplay");
+      const emptyState = document.getElementById("workoutEmptyState");
+
+      if (!log.exercises || log.exercises.length === 0) {
+        display.innerHTML = "";
+        emptyState.style.display = "block";
+        return;
+      }
+
+      emptyState.style.display = "none";
+      display.innerHTML = log.exercises.map((ex, idx) => {
+        const setsHtml = ex.sets.length > 0
+          ? ex.sets.map(s =>
+              s.weight > 0 ? `${s.weight}x${s.reps}` : `${s.reps} reps`
+            ).join(", ")
+          : "—";
+        return `
+          <div class="exercise-row">
+            <div class="exercise-name">${ex.name}</div>
+            <div class="exercise-sets">${setsHtml}</div>
+            <button class="delete-btn" onclick="deleteExercise(${idx})">x</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Steps
+    document.getElementById("saveStepsBtn").addEventListener("click", async () => {
+      const steps = parseInt(document.getElementById("stepsInput").value) || 0;
+      currentWorkoutLog = await api("/api/workout/steps", {
+        method: "POST",
+        body: JSON.stringify({ date: currentDate, steps }),
+      });
+      renderWorkout();
+    });
+
+    // Template buttons
+    document.querySelectorAll(".template-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const template = btn.dataset.template;
+        const preview = document.getElementById("templatePreview");
+        const title = document.getElementById("templatePreviewTitle");
+        const list = document.getElementById("templatePreviewList");
+
+        // Toggle off if clicking same
+        if (preview.style.display !== "none" && title.textContent.toLowerCase().includes(template)) {
+          preview.style.display = "none";
+          return;
+        }
+
+        // Fetch template data (hardcoded in JS to avoid extra API call)
+        const templates = {
+          legs: [
+            "Bike: 5-10 min", "Squat: 3x4-6", "RDL: 3x8-15",
+            "Weighted lunges: 2-3x20 strides", "Single leg extension: 3x10 each",
+            "Single leg lying curl: 3x8+4", "Seated calf raises: 3x20"
+          ],
+          push: [
+            "Bench press: 4x4-6", "Incline DB fly: 3x12-15",
+            "Standing DB press: 4x10-12", "Egyptian lateral raise: 4x12-15",
+            "Tricep pressdown: 4x12-15", "Tricep overhead: 4x12-15", "Oblique work"
+          ],
+          pull: [
+            "Barbell rows: 4x6-10", "Lat pulldown: 3x8-12",
+            "Face pulls: 3x15-20", "Barbell curls: 3x8-12",
+            "Rear delt fly: 3x12-15"
+          ]
+        };
+
+        title.textContent = template.charAt(0).toUpperCase() + template.slice(1) + " Day";
+        list.innerHTML = templates[template].map(e => `<li>${e}</li>`).join("");
+        preview.style.display = "block";
+      });
+    });
+
+    // Parse & Save workout
+    document.getElementById("parseWorkoutBtn").addEventListener("click", async () => {
+      const text = document.getElementById("workoutInput").value.trim();
+      if (!text) return;
+
+      // Determine workout type from active template button
+      const activeTemplate = document.querySelector(".template-btn.active");
+      const workoutType = activeTemplate ? activeTemplate.dataset.template : null;
+
+      currentWorkoutLog = await api("/api/workout", {
+        method: "POST",
+        body: JSON.stringify({
+          date: currentDate,
+          text: text,
+          workout_type: workoutType,
+        }),
+      });
+      renderWorkout();
+      document.getElementById("workoutInput").value = "";
+    });
+
+    // Delete exercise
+    async function deleteExercise(idx) {
+      currentWorkoutLog = await api(`/api/workout/${idx}?date=${currentDate}`, {
+        method: "DELETE",
+      });
+      renderWorkout();
+    }
+
+    // ═══════════════════ TRENDS TAB ═══════════════════
+
+    async function loadExerciseList() {
+      const exercises = await api("/api/workout/exercises");
+      const select = document.getElementById("trendExerciseSelect");
+      const current = select.value;
+      select.innerHTML = '<option value="">Select an exercise...</option>';
+      exercises.forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        if (name === current) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    document.getElementById("loadTrendBtn").addEventListener("click", async () => {
+      const exercise = document.getElementById("trendExerciseSelect").value;
+      if (!exercise) return;
+
+      const data = await api(`/api/workout/trends?exercise=${encodeURIComponent(exercise)}`);
+      if (data.length === 0) {
+        document.getElementById("trendChartSection").style.display = "none";
+        alert("No data found for this exercise.");
+        return;
+      }
+
+      document.getElementById("trendChartSection").style.display = "block";
+      document.getElementById("trendChartTitle").textContent = exercise + " — Progress";
+      drawTrendChart(data);
+      drawTrendTable(data);
+    });
+
+    function drawTrendChart(data) {
+      const canvas = document.getElementById("trendCanvas");
+      const ctx = canvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.parentElement.clientWidth;
+      const h = 280;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.scale(dpr, dpr);
+
+      const pad = { top: 20, right: 20, bottom: 40, left: 55 };
+      const chartW = w - pad.left - pad.right;
+      const chartH = h - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Background
+      ctx.fillStyle = "#0d1117";
+      ctx.fillRect(0, 0, w, h);
+
+      const weights = data.map(d => d.max_weight);
+      const volumes = data.map(d => d.total_volume);
+      const maxWeight = Math.max(...weights) || 1;
+      const maxVolume = Math.max(...volumes) || 1;
+
+      // Grid lines
+      ctx.strokeStyle = "#21262d";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (chartH / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(w - pad.right, y);
+        ctx.stroke();
+      }
+
+      // Y-axis labels (weight)
+      ctx.fillStyle = "#58a6ff";
+      ctx.font = "11px -apple-system, sans-serif";
+      ctx.textAlign = "right";
+      for (let i = 0; i <= 4; i++) {
+        const val = Math.round(maxWeight * (1 - i / 4));
+        const y = pad.top + (chartH / 4) * i;
+        ctx.fillText(val + " lbs", pad.left - 8, y + 4);
+      }
+
+      // X-axis labels (dates)
+      ctx.fillStyle = "#8b949e";
+      ctx.textAlign = "center";
+      ctx.font = "10px -apple-system, sans-serif";
+      const step = Math.max(1, Math.floor(data.length / 6));
+      data.forEach((d, i) => {
+        if (i % step === 0 || i === data.length - 1) {
+          const x = pad.left + (i / Math.max(1, data.length - 1)) * chartW;
+          const label = d.date.slice(5); // MM-DD
+          ctx.fillText(label, x, h - pad.bottom + 18);
+        }
+      });
+
+      // Draw weight line
+      ctx.strokeStyle = "#58a6ff";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      data.forEach((d, i) => {
+        const x = pad.left + (i / Math.max(1, data.length - 1)) * chartW;
+        const y = pad.top + chartH - (d.max_weight / maxWeight) * chartH;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Draw weight dots
+      ctx.fillStyle = "#58a6ff";
+      data.forEach((d, i) => {
+        const x = pad.left + (i / Math.max(1, data.length - 1)) * chartW;
+        const y = pad.top + chartH - (d.max_weight / maxWeight) * chartH;
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Draw volume line (scaled to same chart area)
+      ctx.strokeStyle = "#3fb950";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      data.forEach((d, i) => {
+        const x = pad.left + (i / Math.max(1, data.length - 1)) * chartW;
+        const y = pad.top + chartH - (d.total_volume / maxVolume) * chartH;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Draw volume dots
+      ctx.fillStyle = "#3fb950";
+      data.forEach((d, i) => {
+        const x = pad.left + (i / Math.max(1, data.length - 1)) * chartW;
+        const y = pad.top + chartH - (d.total_volume / maxVolume) * chartH;
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function drawTrendTable(data) {
+      const container = document.getElementById("trendDataTable");
+      container.innerHTML = `
+        <table class="trend-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Max Weight</th>
+              <th>Sets</th>
+              <th>Total Reps</th>
+              <th>Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${data.map(d => `
+              <tr>
+                <td>${d.date}</td>
+                <td>${d.max_weight} lbs</td>
+                <td>${d.sets}</td>
+                <td>${d.total_reps}</td>
+                <td>${d.total_volume.toLocaleString()}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // ── Init ─────────────────────────────────────────────────────
+    loadLog();
+  </script>
+</body>
+</html>
